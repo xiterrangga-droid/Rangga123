@@ -1,0 +1,2090 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>WALLPAPER HUB - 3D Comic Edition</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Bangers (Comic Title), Chakra Petch (Cyber/Tech), Plus Jakarta Sans (Clean UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Chakra+Petch:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --comic-yellow: #FFE600;
+            --comic-cyan: #00E5FF;
+            --comic-pink: #FF2A5F;
+            --comic-purple: #8A2BE2;
+            --comic-bg: #FFFDF7;
+            --comic-black: #111111;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--comic-black);
+            background-image: radial-gradient(#111111 1.2px, transparent 1.2px);
+            background-size: 20px 20px;
+            background-color: var(--comic-bg);
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-comic {
+            font-family: 'Bangers', cursive;
+            letter-spacing: 1.5px;
+        }
+
+        .font-cyber {
+            font-family: 'Chakra Petch', sans-serif;
+        }
+
+        /* 3D Comic Hard Shadows & Borders */
+        .comic-box {
+            border: 3px solid var(--comic-black);
+            box-shadow: 4px 4px 0px var(--comic-black);
+            transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
+        }
+
+        .comic-box-sm {
+            border: 3px solid var(--comic-black);
+            box-shadow: 4px 4px 0px var(--comic-black);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .comic-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px var(--comic-black);
+        }
+
+        .comic-card:active {
+            transform: scale(0.98) translate(2px, 2px);
+            box-shadow: 2px 2px 0px var(--comic-black);
+        }
+
+        .comic-text-3d {
+            text-shadow: 
+                -2px -2px 0 #111111,  
+                 2px -2px 0 #111111,
+                -2px  2px 0 #111111,
+                 2px  2px 0 #111111,
+                 4px  4px 0 #111111;
+        }
+
+        .comic-text-outline {
+            text-shadow: 
+                -1.5px -1.5px 0 #111111,  
+                 1.5px -1.5px 0 #111111,
+                -1.5px  1.5px 0 #111111,
+                 1.5px  1.5px 0 #111111;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.88); opacity: 0; }
+            70% { transform: scale(1.02); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+    </style>
+</head>
+<body class="pb-28 select-none">
+
+    <!-- ==================== TOP HEADER BAR ==================== -->
+    <header class="sticky top-0 z-40 bg-[#FFE600] border-b-[3px] border-[#111111] px-4 py-3 shadow-[0_4px_0_#111111]">
+        <div class="max-w-md mx-auto flex items-center justify-between gap-2">
+            <!-- Brand Title -->
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 bg-[#FF2A5F] rounded-xl comic-box-sm flex items-center justify-center transform -rotate-3">
+                    <i data-lucide="zap" class="w-6 h-6 text-[#FFE600] fill-[#FFE600]"></i>
+                </div>
+                <div>
+                    <h1 class="font-comic text-3xl text-white comic-text-3d leading-none tracking-wider">WALLPAPER HUB</h1>
+                    <span class="inline-block bg-[#111111] text-[#00E5FF] text-[10px] font-extrabold px-1.5 py-0.5 rounded uppercase tracking-widest -mt-0.5">4K 3D COMIC EDITION</span>
+                </div>
+            </div>
+
+            <!-- Search Toggle Button -->
+            <button onclick="toggleSearch()" aria-label="Cari Wallpaper" class="w-11 h-11 bg-white rounded-xl comic-box-sm comic-btn flex items-center justify-center active:bg-[#00E5FF]">
+                <i data-lucide="search" class="w-5 h-5 stroke-[2.5]"></i>
+            </button>
+        </div>
+
+        <!-- Expandable Search Input -->
+        <div id="searchBarContainer" class="hidden max-w-md mx-auto mt-3 animate-pop">
+            <div class="relative">
+                <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="Cari crimson, ronin, cyber, mobil, neon..." 
+                    class="w-full bg-white border-[3px] border-[#111111] rounded-xl py-2.5 pl-4 pr-10 font-bold text-sm shadow-[4px_4px_0_#111111] focus:outline-none focus:bg-[#E0FCFF]">
+                <button onclick="clearSearch()" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-600 hover:text-black">
+                    <i data-lucide="x-circle" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="categoryStrip" class="max-w-md mx-auto mt-3 flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            <!-- Injected by JS -->
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <main class="max-w-md mx-auto px-4 pt-4">
+
+        <!-- VIEW 1: BERANDA (GALLERY) -->
+        <section id="view-home" class="space-y-4">
+            <!-- Promo Banner -->
+            <div class="bg-gradient-to-r from-[#8A2BE2] via-[#FF2A5F] to-[#FF6B00] rounded-2xl comic-box p-4 text-white relative overflow-hidden">
+                <div class="relative z-10 flex items-center justify-between gap-2">
+                    <div>
+                        <span class="bg-[#FFE600] text-[#111111] text-[11px] font-black px-2 py-0.5 rounded-md border-2 border-[#111111] uppercase">100% HD ASLI</span>
+                        <h2 class="font-comic text-2xl mt-1 comic-text-outline tracking-wide">RESOLUSI 1080x1920 PX</h2>
+                        <p class="text-xs font-bold text-white/95 mt-0.5">Klik wallpaper untuk preview layar kunci & unduh!</p>
+                    </div>
+                    <button onclick="switchTab('create')" class="bg-[#00E5FF] text-[#111111] font-comic text-lg px-3.5 py-2 rounded-xl comic-box-sm comic-btn whitespace-nowrap">
+                        + BUAT SENDIRI
+                    </button>
+                </div>
+                <div class="absolute -right-4 -bottom-6 w-24 h-24 rounded-full bg-white/15 border-4 border-black/20"></div>
+            </div>
+
+            <!-- ==================== AUTO PASANG WALLPAPER PANEL ==================== -->
+            <div id="autoPasangPanel" class="bg-white rounded-2xl comic-box p-4 space-y-3.5 relative overflow-hidden">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-10 h-10 bg-[#00E5FF] rounded-xl comic-box-sm flex items-center justify-center shrink-0">
+                            <i data-lucide="repeat" class="w-5 h-5 stroke-[2.5] text-[#111111]"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-comic text-xl leading-none tracking-wide">AUTO PASANG WALLPAPER</h3>
+                                <span id="autoStatusBadge" class="bg-gray-200 text-[#111111] text-[10px] font-black px-2 py-0.5 rounded border-2 border-[#111111]">OFF</span>
+                            </div>
+                            <p id="autoCountdownText" class="text-[11px] font-bold text-gray-600 mt-0.5">Jadwal mati • Siap berganti otomatis</p>
+                        </div>
+                    </div>
+
+                    <button onclick="toggleAutoPasang()" id="autoToggleBtn"
+                        class="px-3.5 py-2 rounded-xl comic-box-sm comic-btn font-comic text-base tracking-wider bg-[#FFE600] text-[#111111] shrink-0">
+                        AKTIFKAN
+                    </button>
+                </div>
+
+                <!-- Controls Grid -->
+                <div class="grid grid-cols-3 gap-2">
+                    <div>
+                        <label class="block text-[10px] font-black uppercase text-gray-700 mb-1">Interval</label>
+                        <select id="autoIntervalSelect" onchange="handleAutoSettingsChange()"
+                            class="w-full bg-[#FFFDF7] border-2 border-[#111111] rounded-xl px-2 py-2 font-extrabold text-[11px] shadow-[2px_2px_0_#111111] focus:outline-none">
+                            <option value="0">Manual / Instan</option>
+                            <option value="10" selected>10 Detik (Demo)</option>
+                            <option value="60">1 Menit</option>
+                            <option value="300">5 Menit</option>
+                            <option value="900">15 Menit</option>
+                            <option value="3600">1 Jam</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-black uppercase text-gray-700 mb-1">Target Layar</label>
+                        <select id="autoTargetSelect" onchange="handleAutoSettingsChange()"
+                            class="w-full bg-[#FFFDF7] border-2 border-[#111111] rounded-xl px-2 py-2 font-extrabold text-[11px] shadow-[2px_2px_0_#111111] focus:outline-none">
+                            <option value="Keduanya" selected>Keduanya</option>
+                            <option value="Layar Utama">Layar Utama</option>
+                            <option value="Layar Kunci">Layar Kunci</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-black uppercase text-gray-700 mb-1">Sumber Pool</label>
+                        <select id="autoSourceSelect" onchange="handleAutoSettingsChange()"
+                            class="w-full bg-[#FFFDF7] border-2 border-[#111111] rounded-xl px-2 py-2 font-extrabold text-[11px] shadow-[2px_2px_0_#111111] focus:outline-none">
+                            <option value="all" selected>Semua</option>
+                            <option value="favorites">Favorit</option>
+                            <option value="3D Comic">3D Comic</option>
+                            <option value="Anime">Anime</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Live Auto-Switch Preview Strip -->
+                <div class="bg-[#F4F1EA] border-2 border-[#111111] rounded-xl p-2.5 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div onclick="openAutoActiveInModal()" class="w-12 aspect-[9/16] rounded-lg border-2 border-[#111111] overflow-hidden bg-[#111111] shrink-0 cursor-pointer">
+                            <img id="autoActiveThumb" src="" alt="Wallpaper Aktif" class="w-full h-full object-cover">
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-[10px] font-black uppercase text-[#FF2A5F]">WALLPAPER AKTIF</div>
+                            <div id="autoActiveTitle" class="font-comic text-base tracking-wide truncate">COMIC BOOM!</div>
+                            <div id="autoActiveMeta" class="text-[10px] font-bold text-gray-600 truncate">Target: Keduanya • HD 1080x1920</div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-1.5 shrink-0">
+                        <button onclick="applyNextWallpaperNow(true)"
+                            class="bg-[#FF2A5F] text-white px-2.5 py-1.5 rounded-lg border-2 border-[#111111] shadow-[2px_2px_0_#111111] comic-btn font-extrabold text-[11px] flex items-center gap-1">
+                            <i data-lucide="skip-forward" class="w-3.5 h-3.5"></i> Pasang
+                        </button>
+                        <button onclick="openApkBridgeModal()"
+                            class="bg-white text-[#111111] px-2.5 py-1 rounded-lg border-2 border-[#111111] shadow-[2px_2px_0_#111111] comic-btn font-extrabold text-[10px] flex items-center gap-1">
+                            <i data-lucide="cpu" class="w-3 h-3"></i> Bridge APK
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wallpaper Grid (2 Columns for Mobile) -->
+            <div id="wallpaperGrid" class="grid grid-cols-2 gap-4">
+                <!-- Wallpaper Cards Injected Dynamically -->
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl comic-box p-6">
+                <div class="w-16 h-16 bg-[#FFE600] rounded-full comic-box-sm mx-auto flex items-center justify-center mb-3">
+                    <i data-lucide="frown" class="w-8 h-8"></i>
+                </div>
+                <h3 class="font-comic text-2xl">WADUH! TIDAK KETEMU</h3>
+                <p class="text-sm font-bold text-gray-600 mt-1">Coba kata kunci lain atau pilih kategori "Semua".</p>
+                <button onclick="resetFilters()" class="mt-4 bg-[#00E5FF] px-5 py-2 rounded-xl comic-box-sm comic-btn font-extrabold text-sm">
+                    Reset Filter
+                </button>
+            </div>
+        </section>
+
+        <!-- VIEW 2: FAVORIT -->
+        <section id="view-favorites" class="hidden space-y-4">
+            <div class="bg-[#FF2A5F] text-white rounded-2xl comic-box p-4 flex items-center justify-between">
+                <div>
+                    <h2 class="font-comic text-2xl comic-text-outline">KOLEKSI FAVORITMU</h2>
+                    <p class="text-xs font-bold opacity-95">Tersimpan otomatis di perangkat ini</p>
+                </div>
+                <div class="w-11 h-11 bg-[#FFE600] text-[#111111] rounded-xl comic-box-sm flex items-center justify-center font-comic text-xl" id="favCountBadge">
+                    0
+                </div>
+            </div>
+
+            <div id="favoritesGrid" class="grid grid-cols-2 gap-4">
+                <!-- Favorite Items Injected Dynamically -->
+            </div>
+
+            <div id="emptyFavState" class="hidden text-center py-12 bg-white rounded-2xl comic-box p-6">
+                <div class="w-16 h-16 bg-[#FF2A5F] text-white rounded-full comic-box-sm mx-auto flex items-center justify-center mb-3">
+                    <i data-lucide="heart" class="w-8 h-8 fill-white"></i>
+                </div>
+                <h3 class="font-comic text-2xl">BELUM ADA FAVORIT</h3>
+                <p class="text-sm font-bold text-gray-600 mt-1">Tap ikon hati pada wallpaper keren agar muncul di sini!</p>
+                <button onclick="switchTab('home')" class="mt-4 bg-[#FFE600] px-5 py-2 rounded-xl comic-box-sm comic-btn font-extrabold text-sm">
+                    Jelajahi Wallpaper
+                </button>
+            </div>
+        </section>
+
+        <!-- VIEW 3: BUAT WALLPAPER CUSTOM -->
+        <section id="view-create" class="hidden space-y-4">
+            <div class="bg-[#00E5FF] rounded-2xl comic-box p-4 flex items-center justify-between">
+                <div>
+                    <h2 class="font-comic text-2xl text-[#111111]">STUDIO KOMIK 3D</h2>
+                    <p class="text-xs font-extrabold text-[#111111]/80">Desain wallpaper HD (1080x1920) versimu!</p>
+                </div>
+                <i data-lucide="palette" class="w-8 h-8 stroke-[2.5]"></i>
+            </div>
+
+            <div class="bg-white rounded-2xl comic-box p-4 space-y-4">
+                <!-- Live Mini Canvas Preview -->
+                <div class="flex justify-center">
+                    <div class="relative w-48 aspect-[9/16] rounded-2xl comic-box overflow-hidden bg-black">
+                        <canvas id="customPreviewCanvas" width="540" height="960" class="w-full h-full object-cover"></canvas>
+                        <span class="absolute top-2 right-2 bg-[#FFE600] text-[#111111] text-[10px] font-black px-2 py-0.5 rounded border-2 border-black">LIVE HD</span>
+                    </div>
+                </div>
+
+                <!-- Upload Foto dari Galeri -->
+                <div class="bg-[#F4F1EA] p-3 rounded-xl border-2 border-dashed border-[#111111]">
+                    <label class="flex items-center justify-between cursor-pointer">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-10 h-10 bg-[#FFE600] rounded-lg comic-box-sm flex items-center justify-center shrink-0">
+                                <i data-lucide="image-plus" class="w-5 h-5"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="font-extrabold text-xs">Unggah Foto Galeri (Opsional)</div>
+                                <div class="text-[11px] font-semibold text-gray-600 truncate" id="uploadFileName">Beri efek bingkai & halftone komik!</div>
+                            </div>
+                        </div>
+                        <span class="bg-[#111111] text-white text-xs font-bold px-3 py-1.5 rounded-lg shrink-0">Pilih</span>
+                        <input type="file" id="customImageInput" accept="image/*" class="hidden" onchange="handleCustomImageUpload(event)">
+                    </label>
+                    <button id="clearUploadBtn" onclick="clearUploadedImage()" class="hidden mt-2 w-full text-xs font-extrabold text-[#FF2A5F] underline text-right">
+                        Hapus foto & kembali ke latar prosedural
+                    </button>
+                </div>
+
+                <!-- Gaya Latar -->
+                <div>
+                    <label class="block font-extrabold text-xs uppercase mb-1.5">1. Gaya Latar 3D Komik</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button onclick="setCustomStyle('halftone3d')" data-style="halftone3d" class="style-btn bg-[#FFE600] py-2 px-2 rounded-xl comic-box-sm font-extrabold text-xs text-center">Pop Halftone</button>
+                        <button onclick="setCustomStyle('cybergrid')" data-style="cybergrid" class="style-btn bg-white py-2 px-2 rounded-xl comic-box-sm font-extrabold text-xs text-center">Cyber 3D Grid</button>
+                        <button onclick="setCustomStyle('sunburst')" data-style="sunburst" class="style-btn bg-white py-2 px-2 rounded-xl comic-box-sm font-extrabold text-xs text-center">Komik Sunburst</button>
+                    </div>
+                </div>
+
+                <!-- Pilihan Warna Tema -->
+                <div>
+                    <label class="block font-extrabold text-xs uppercase mb-1.5">2. Palet Warna Kontras</label>
+                    <div class="flex gap-2.5 justify-between">
+                        <button onclick="setCustomPalette('#FF2A5F', '#FFE600')" class="w-10 h-10 rounded-xl comic-box-sm bg-gradient-to-br from-[#FF2A5F] to-[#FFE600]"></button>
+                        <button onclick="setCustomPalette('#00E5FF', '#8A2BE2')" class="w-10 h-10 rounded-xl comic-box-sm bg-gradient-to-br from-[#00E5FF] to-[#8A2BE2]"></button>
+                        <button onclick="setCustomPalette('#FF5500', '#111111')" class="w-10 h-10 rounded-xl comic-box-sm bg-gradient-to-br from-[#FF5500] to-[#111111]"></button>
+                        <button onclick="setCustomPalette('#00FF66', '#0055FF')" class="w-10 h-10 rounded-xl comic-box-sm bg-gradient-to-br from-[#00FF66] to-[#0055FF]"></button>
+                        <button onclick="setCustomPalette('#FFE600', '#00E5FF')" class="w-10 h-10 rounded-xl comic-box-sm bg-gradient-to-br from-[#FFE600] to-[#00E5FF]"></button>
+                    </div>
+                </div>
+
+                <!-- Teks Komik 3D Kustom -->
+                <div>
+                    <label class="block font-extrabold text-xs uppercase mb-1.5">3. Teks Komik 3D (Nama / Slogan)</label>
+                    <input type="text" id="customTextInput" maxlength="18" value="BOOM! HERO" oninput="renderCustomPreview()" placeholder="Ketik namamu..."
+                        class="w-full bg-[#FFFDF7] border-[3px] border-[#111111] rounded-xl px-3.5 py-2 font-comic text-xl tracking-wider shadow-[3px_3px_0_#111111] focus:outline-none">
+                </div>
+
+                <!-- Efek Halftone & Bingkai Komik -->
+                <div class="flex items-center justify-between pt-1">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" id="customFrameCheck" checked onchange="renderCustomPreview()" class="w-5 h-5 accent-[#FF2A5F] border-2 border-black rounded">
+                        <span class="font-extrabold text-xs">Bingkai Panel Komik & Stiker</span>
+                    </label>
+                </div>
+
+                <!-- Tombol Aksi -->
+                <div class="grid grid-cols-2 gap-3 pt-2">
+                    <button onclick="previewCustomFullscreen()" class="bg-[#00E5FF] py-3 rounded-xl comic-box-sm comic-btn font-comic text-lg flex items-center justify-center gap-1.5">
+                        <i data-lucide="smartphone" class="w-5 h-5"></i> LOCKSCREEN
+                    </button>
+                    <button onclick="downloadCustomWallpaper()" class="bg-[#FFE600] py-3 rounded-xl comic-box-sm comic-btn font-comic text-lg flex items-center justify-center gap-1.5">
+                        <i data-lucide="download" class="w-5 h-5"></i> UNDUH HD
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== BOTTOM NAVIGATION BAR ==================== -->
+    <nav class="fixed bottom-0 left-0 right-0 z-40 bg-white border-t-[3px] border-[#111111] px-4 py-2 shadow-[0_-4px_0_rgba(0,0,0,0.08)]">
+        <div class="max-w-md mx-auto grid grid-cols-3 gap-3">
+            <button onclick="switchTab('home')" id="nav-home" class="nav-btn bg-[#FFE600] py-2 rounded-xl comic-box-sm flex flex-col items-center justify-center gap-0.5 text-[#111111]">
+                <i data-lucide="layout-grid" class="w-5 h-5 stroke-[2.5]"></i>
+                <span class="text-[11px] font-black uppercase">Beranda</span>
+            </button>
+            <button onclick="switchTab('favorites')" id="nav-favorites" class="nav-btn bg-white py-2 rounded-xl border-2 border-transparent flex flex-col items-center justify-center gap-0.5 text-gray-600 relative">
+                <div class="relative">
+                    <i data-lucide="heart" class="w-5 h-5 stroke-[2.5]"></i>
+                    <span id="navFavPill" class="hidden absolute -top-1.5 -right-2.5 bg-[#FF2A5F] text-white text-[9px] font-black px-1.5 rounded-full border border-[#111111]">0</span>
+                </div>
+                <span class="text-[11px] font-black uppercase">Favorit</span>
+            </button>
+            <button onclick="switchTab('create')" id="nav-create" class="nav-btn bg-white py-2 rounded-xl border-2 border-transparent flex flex-col items-center justify-center gap-0.5 text-gray-600">
+                <i data-lucide="sparkles" class="w-5 h-5 stroke-[2.5]"></i>
+                <span class="text-[11px] font-black uppercase">Buat Custom</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==================== FULLSCREEN LOCKSCREEN PREVIEW MODAL ==================== -->
+    <div id="previewModal" class="fixed inset-0 z-50 hidden bg-black/95 flex flex-col items-center justify-between p-4">
+        
+        <!-- Top Modal Controls -->
+        <div class="w-full max-w-md flex items-center justify-between z-20 gap-2">
+            <button onclick="closePreviewModal()" class="bg-white text-[#111111] px-3 py-2 rounded-xl comic-box-sm comic-btn font-extrabold text-xs flex items-center gap-1.5">
+                <i data-lucide="arrow-left" class="w-4 h-4 stroke-[3]"></i> KEMBALI
+            </button>
+
+            <button onclick="setCurrentModalAsActive()" id="modalSetActiveBtn" class="bg-[#FFE600] text-[#111111] px-3 py-2 rounded-xl comic-box-sm comic-btn font-extrabold text-xs flex items-center gap-1">
+                <i data-lucide="check-circle" class="w-4 h-4 stroke-[2.5]"></i> Jadikan Aktif
+            </button>
+
+            <button onclick="toggleLockscreenOverlay()" id="toggleClockBtn" class="bg-[#00E5FF] text-[#111111] px-3 py-2 rounded-xl comic-box-sm comic-btn font-extrabold text-xs flex items-center gap-1">
+                <i data-lucide="eye" class="w-4 h-4 stroke-[2.5]"></i> <span id="clockBtnText">Jam</span>
+            </button>
+        </div>
+
+        <!-- Phone Frame Simulation (9:16 Aspect Ratio) -->
+        <div class="relative h-[64vh] aspect-[9/16] rounded-[32px] border-[5px] border-white shadow-[0_0_30px_rgba(0,229,255,0.4)] overflow-hidden my-auto bg-[#111111]">
+            <img id="modalWallpaperImg" src="" alt="Preview Wallpaper" class="w-full h-full object-cover">
+
+            <!-- Lockscreen Clock & Date Overlay -->
+            <div id="lockscreenOverlay" class="absolute inset-0 flex flex-col items-center justify-between py-9 px-4 pointer-events-none transition-opacity duration-200">
+                <div class="text-center mt-2">
+                    <div class="inline-flex items-center gap-1 bg-black/45 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full mb-1">
+                        <i data-lucide="lock" class="w-3 h-3"></i> <span id="lockTargetBadge">Terkunci • Keduanya</span>
+                    </div>
+                    <div id="lockTime" class="font-cyber text-6xl font-bold text-white drop-shadow-[0_4px_8px_rgba(0,0,0,0.85)] tracking-tight leading-none">
+                        09:00
+                    </div>
+                    <div id="lockDate" class="text-xs font-extrabold text-white/95 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] mt-1.5">
+                        Sabtu, 12 Desember
+                    </div>
+                </div>
+
+                <!-- Bottom Lockscreen Pill & Icons -->
+                <div class="w-full flex items-center justify-between px-4">
+                    <div class="w-9 h-9 rounded-full bg-black/50 backdrop-blur-md flex items-center justify-center text-white border border-white/30">
+                        <i data-lucide="flashlight" class="w-4 h-4"></i>
+                    </div>
+                    <div class="w-24 h-1 bg-white/80 rounded-full"></div>
+                    <div class="w-9 h-9 rounded-full bg-black/50 backdrop-blur-md flex items-center justify-center text-white border border-white/30">
+                        <i data-lucide="camera" class="w-4 h-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Modal Action Bar -->
+        <div class="w-full max-w-md flex flex-col gap-2 z-20">
+            <div class="flex items-center gap-2">
+                <button onclick="toggleModalFavorite()" id="modalFavBtn" class="w-12 h-12 bg-white rounded-2xl comic-box-sm comic-btn flex items-center justify-center shrink-0" title="Favorit">
+                    <i data-lucide="heart" id="modalFavIcon" class="w-6 h-6 stroke-[2.5]"></i>
+                </button>
+
+                <button onclick="triggerReplaceCurrentModalPhoto()" id="modalReplaceBtn" class="h-12 px-3 bg-white rounded-2xl comic-box-sm comic-btn font-extrabold text-xs flex items-center justify-center gap-1 text-[#111111] shrink-0" title="Ganti Foto dari Galeri">
+                    <i data-lucide="camera" class="w-4 h-4 stroke-[2.5] text-[#FF2A5F]"></i>
+                    <span>Ganti Foto</span>
+                </button>
+
+                <button onclick="shareOrDownloadCurrentWallpaper()" class="flex-1 h-12 bg-[#00E5FF] rounded-2xl comic-box-sm comic-btn font-comic text-base tracking-wider flex items-center justify-center gap-1 text-[#111111]">
+                    <i data-lucide="share-2" class="w-4 h-4 stroke-[2.5]"></i> BAGIKAN / PASANG
+                </button>
+
+                <button onclick="downloadCurrentModalWallpaper()" class="flex-1 h-12 bg-[#FFE600] rounded-2xl comic-box-sm comic-btn font-comic text-base tracking-wider flex items-center justify-center gap-1 text-[#111111]">
+                    <i data-lucide="download" class="w-4 h-4 stroke-[2.5]"></i> UNDUH HD (PNG)
+                </button>
+            </div>
+            <p class="text-[11px] text-center text-white/85 font-semibold leading-snug">
+                Gunakan <span class="text-[#00E5FF] font-extrabold">Bagikan / Pasang</span> untuk terapkan ke Galeri/Wallpaper HP atau buka <button onclick="openApkBridgeModal()" class="underline text-[#FFE600] font-extrabold">Kode Bridge APK</button>.
+            </p>
+        </div>
+    </div>
+
+    <!-- ==================== BRIDGE APK ANDROID MODAL ==================== -->
+    <div id="apkBridgeModal" class="fixed inset-0 z-50 hidden bg-black/85 flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl comic-box p-4 space-y-3 max-h-[88vh] overflow-y-auto animate-pop">
+            <div class="flex items-center justify-between border-b-2 border-[#111111] pb-2.5">
+                <div class="flex items-center gap-2">
+                    <div class="w-9 h-9 bg-[#FFE600] rounded-xl comic-box-sm flex items-center justify-center">
+                        <i data-lucide="cpu" class="w-5 h-5 stroke-[2.5]"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-comic text-2xl leading-none">KODE BRIDGE APK ANDROID</h3>
+                        <span class="text-[10px] font-black text-gray-600 uppercase">WebView + WallpaperManager</span>
+                    </div>
+                </div>
+                <button onclick="closeApkBridgeModal()" class="w-9 h-9 bg-[#FF2A5F] text-white rounded-xl comic-box-sm comic-btn flex items-center justify-center">
+                    <i data-lucide="x" class="w-5 h-5 stroke-[3]"></i>
+                </button>
+            </div>
+
+            <div class="bg-[#FFE600]/35 border-2 border-[#111111] rounded-xl p-3 text-xs font-bold leading-relaxed space-y-1.5">
+                <p><span class="font-black text-[#111111]">Cara Kerja Bridge APK:</span> Saat file HTML ini dibungkus ke aplikasi Android WebView APK, tombol Auto Pasang akan memanggil <span class="font-black font-mono bg-white px-1 rounded border border-black">AndroidWallpaperBridge.setWallpaper(base64Png, target)</span>.</p>
+                <p>Tambahkan izin <span class="font-mono bg-white px-1 rounded border border-black">android.permission.SET_WALLPAPER</span> di <span class="font-mono">AndroidManifest.xml</span>.</p>
+            </div>
+
+            <div>
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[11px] font-black uppercase">Kotlin Interface (Android Studio)</span>
+                    <button onclick="copyKotlinBridgeCode()" class="bg-[#00E5FF] px-2.5 py-1 rounded-lg border-2 border-[#111111] shadow-[2px_2px_0_#111111] comic-btn font-extrabold text-[11px] flex items-center gap-1">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin Kode
+                    </button>
+                </div>
+                <pre id="kotlinBridgeCode" class="bg-[#111111] text-[#00FF66] p-3 rounded-xl border-2 border-[#111111] text-[11px] font-mono overflow-x-auto leading-relaxed">class WallpaperBridge(private val context: Context) {
+    @JavascriptInterface
+    fun setWallpaper(base64Png: String, target: String) {
+        val cleanBase64 = base64Png.substringAfter(",")
+        val bytes = Base64.decode(cleanBase64, Base64.DEFAULT)
+        val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+        val wm = WallpaperManager.getInstance(context)
+
+        val flag = when (target) {
+            "Layar Kunci" -> WallpaperManager.FLAG_LOCK
+            "Layar Utama" -> WallpaperManager.FLAG_SYSTEM
+            else -> WallpaperManager.FLAG_SYSTEM or WallpaperManager.FLAG_LOCK
+        }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            wm.setBitmap(bitmap, null, true, flag)
+        } else {
+            wm.setBitmap(bitmap)
+        }
+    }
+}
+
+// Daftarkan di Activity WebView:
+// webView.settings.javaScriptEnabled = true
+// webView.addJavascriptInterface(WallpaperBridge(this), "AndroidWallpaperBridge")</pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Input for Replacing Any Wallpaper Card Photo -->
+    <input type="file" id="cardPhotoReplaceInput" accept="image/*" class="hidden" onchange="handleCardPhotoReplace(event)">
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toastBox" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden pointer-events-none">
+        <div class="bg-[#111111] text-[#FFE600] border-[3px] border-[#FFE600] px-4 py-2.5 rounded-xl shadow-[4px_4px_0_#FF2A5F] font-extrabold text-xs flex items-center gap-2 whitespace-nowrap animate-pop">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#00E5FF]"></i>
+            <span id="toastMessage">Wallpaper berhasil diproses!</span>
+        </div>
+    </div>
+
+    <!-- Hidden High-Res Offscreen Canvas (1080x1920) -->
+    <canvas id="hdRenderCanvas" width="1080" height="1920" class="hidden"></canvas>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // --- 1. DATA WALLPAPER KOLEKSI LENGKAP (12 DESAIN HD 1080x1920) ---
+        const CATEGORIES = ["Semua", "3D Comic", "Cyberpunk", "Anime", "Abstrak", "Mobil", "Neon"];
+
+        const WALLPAPERS = [
+            { id: 'wp-1', title: 'COMIC BOOM!', category: '3D Comic', tag: '3D COMIC', renderer: 'renderComicPop3D' },
+            { id: 'wp-2', title: 'SUPER HERO POP', category: '3D Comic', tag: 'POP ART', renderer: 'renderComicExplosion' },
+            { id: 'wp-3', title: 'NEON TOKYO 2099', category: 'Cyberpunk', tag: '4K CYBER', renderer: 'renderCyberpunkCity' },
+            { id: 'wp-4', title: 'CYBER SAMURAI', category: 'Cyberpunk', tag: 'MATRIX 3D', renderer: 'renderCyberMatrix' },
+            { id: 'wp-5', title: 'CRIMSON SLASH', category: 'Anime', tag: 'ANIME HD', renderer: 'renderAnimeCrimsonSlash' },
+            { id: 'wp-6', title: 'CYBER KATANA', category: 'Anime', tag: 'RONIN', renderer: 'renderAnimeCyberKatana' },
+            { id: 'wp-7', title: 'PRISM LIQUID', category: 'Abstrak', tag: '3D ART', renderer: 'renderAbstractWaves' },
+            { id: 'wp-8', title: 'COSMIC VORTEX', category: 'Abstrak', tag: 'GALAKSI', renderer: 'renderCosmicGalaxy' },
+            { id: 'wp-9', title: 'HYPER DRIFT GT', category: 'Mobil', tag: 'SUPERCAR', renderer: 'renderNeonCar' },
+            { id: 'wp-10', title: 'MIDNIGHT TURBO', category: 'Mobil', tag: 'JDM NEON', renderer: 'renderJdmDrift' },
+            { id: 'wp-11', title: 'RETRO SYNTHWAVE', category: 'Neon', tag: 'RETRO 80S', renderer: 'renderSynthwaveNeon' },
+            { id: 'wp-12', title: 'ELECTRIC PULSE', category: 'Neon', tag: 'AMOLED', renderer: 'renderNeonRings' }
+        ];
+
+        // --- 2. SAFE STORAGE & APPLICATION STATE ---
+        function safeReadStorage(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function safeWriteStorage(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        let currentCategory = "Semua";
+        let searchQuery = "";
+        let favorites = safeReadStorage('wh_favorites', []);
+        let customCardPhotos = safeReadStorage('wh_custom_card_photos', {});
+        let renderedCache = {};
+        let loadedImageObjects = {};
+        let pendingReplaceWallpaperId = null;
+        let activeModalWallpaper = null;
+        let isLockscreenVisible = true;
+
+        // Custom Studio State
+        let customState = {
+            style: 'halftone3d',
+            color1: '#FF2A5F',
+            color2: '#FFE600',
+            uploadedImg: null
+        };
+
+        // Auto Pasang Engine State
+        let autoPasangState = {
+            enabled: false,
+            intervalSec: 10,
+            remainingSec: 10,
+            target: 'Keduanya',
+            source: 'all',
+            currentIndex: 0,
+            activeWallpaperId: WALLPAPERS[0].id,
+            timerId: null
+        };
+
+        // --- 3. INISIALISASI AMAN SAAT HALAMAN DIMUAT ---
+        window.addEventListener('DOMContentLoaded', () => {
+            try {
+                if (window.lucide) lucide.createIcons();
+            } catch (e) {}
+
+            try {
+                updateClock();
+                setInterval(updateClock, 10000);
+            } catch (e) {}
+
+            try {
+                renderCategoryPills();
+                renderWallpaperGrid();
+                updateFavBadge();
+                renderCustomPreview();
+            } catch (e) {
+                console.error("Init render warning:", e);
+            }
+
+            try {
+                const initialWp = WALLPAPERS[0];
+                const initialSrc = getWallpaperDataURL(initialWp, true);
+                syncAutoActiveDisplayWithSrc(initialWp, initialSrc);
+                updateAutoPasangUI();
+            } catch (e) {}
+        });
+
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const mins = String(now.getMinutes()).padStart(2, '0');
+            const timeEl = document.getElementById('lockTime');
+            const dateEl = document.getElementById('lockDate');
+            if (timeEl) timeEl.textContent = `${hours}:${mins}`;
+            if (dateEl) {
+                const options = { weekday: 'long', day: 'numeric', month: 'long' };
+                dateEl.textContent = now.toLocaleDateString('id-ID', options);
+            }
+        }
+
+        // --- 4. NAVIGASI TAB & FILTER ---
+        function switchTab(tabName) {
+            ['home', 'favorites', 'create'].forEach(t => {
+                const viewEl = document.getElementById(`view-${t}`);
+                const btnEl = document.getElementById(`nav-${t}`);
+                if (viewEl) viewEl.classList.add('hidden');
+                if (btnEl) {
+                    btnEl.classList.remove('bg-[#FFE600]', 'comic-box-sm', 'text-[#111111]');
+                    btnEl.classList.add('bg-white', 'border-transparent', 'text-gray-600');
+                }
+            });
+
+            const activeView = document.getElementById(`view-${tabName}`);
+            const activeBtn = document.getElementById(`nav-${tabName}`);
+            if (activeView) activeView.classList.remove('hidden');
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-white', 'border-transparent', 'text-gray-600');
+                activeBtn.classList.add('bg-[#FFE600]', 'comic-box-sm', 'text-[#111111]');
+            }
+
+            const catStrip = document.getElementById('categoryStrip');
+            if (catStrip) {
+                if (tabName === 'home') {
+                    catStrip.classList.remove('hidden');
+                } else {
+                    catStrip.classList.add('hidden');
+                }
+            }
+
+            if (tabName === 'favorites') {
+                renderFavoritesGrid();
+            } else if (tabName === 'create') {
+                renderCustomPreview();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderCategoryPills() {
+            const container = document.getElementById('categoryStrip');
+            if (!container) return;
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = cat === currentCategory;
+                return `
+                    <button onclick="selectCategory('${cat}')" 
+                        class="px-3.5 py-1.5 rounded-xl font-extrabold text-xs whitespace-nowrap transition-all ${
+                            isActive 
+                            ? 'bg-[#111111] text-[#FFE600] border-2 border-[#111111] shadow-[3px_3px_0_#FF2A5F]' 
+                            : 'bg-white text-[#111111] border-2 border-[#111111] shadow-[2px_2px_0_#111111]'
+                        }">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(cat) {
+            currentCategory = cat;
+            renderCategoryPills();
+            renderWallpaperGrid();
+        }
+
+        function toggleSearch() {
+            const bar = document.getElementById('searchBarContainer');
+            if (!bar) return;
+            bar.classList.toggle('hidden');
+            if (!bar.classList.contains('hidden')) {
+                document.getElementById('searchInput').focus();
+            }
+        }
+
+        function handleSearch(val) {
+            searchQuery = (val || '').toLowerCase().trim();
+            renderWallpaperGrid();
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('searchInput');
+            if (input) input.value = '';
+            searchQuery = '';
+            renderWallpaperGrid();
+        }
+
+        function resetFilters() {
+            currentCategory = "Semua";
+            clearSearch();
+            renderCategoryPills();
+            renderWallpaperGrid();
+        }
+
+        // --- 5. RENDER GRID WALLPAPER & GENERATOR HD (1080x1920) ---
+        function drawCoverImageToCanvas(ctx, img, w, h) {
+            const imgW = img.naturalWidth || img.width || w;
+            const imgH = img.naturalHeight || img.height || h;
+            const scale = Math.max(w / imgW, h / imgH);
+            const nw = imgW * scale;
+            const nh = imgH * scale;
+            ctx.clearRect(0, 0, w, h);
+            ctx.drawImage(img, (w - nw) / 2, (h - nh) / 2, nw, nh);
+        }
+
+        function loadImageSafe(src) {
+            if (loadedImageObjects[src]) {
+                return Promise.resolve(loadedImageObjects[src]);
+            }
+            return new Promise((resolve, reject) => {
+                try {
+                    const img = new Image();
+                    img.onload = () => {
+                        loadedImageObjects[src] = img;
+                        resolve(img);
+                    };
+                    img.onerror = (err) => reject(err);
+                    img.src = src;
+                } catch (err) {
+                    reject(err);
+                }
+            });
+        }
+
+        async function getWallpaperDataURLAsync(wp, isThumbnail = false) {
+            try {
+                const activeSource = customCardPhotos[wp.id] || null;
+                const cacheKey = `${wp.id}_${isThumbnail ? 'thumb' : 'hd'}_${activeSource ? 'custom' : 'proc'}`;
+                if (renderedCache[cacheKey]) return renderedCache[cacheKey];
+
+                const canvas = document.getElementById('hdRenderCanvas');
+                canvas.width = isThumbnail ? 450 : 1080;
+                canvas.height = isThumbnail ? 800 : 1920;
+                const ctx = canvas.getContext('2d');
+
+                if (activeSource) {
+                    try {
+                        const img = await loadImageSafe(activeSource);
+                        drawCoverImageToCanvas(ctx, img, canvas.width, canvas.height);
+                        const dataUrl = canvas.toDataURL('image/png', 0.92);
+                        renderedCache[cacheKey] = dataUrl;
+                        return dataUrl;
+                    } catch (e) {
+                        // Fallback ke procedural renderer jika foto custom korup
+                    }
+                }
+
+                if (wp.renderer && typeof RenderEngines[wp.renderer] === 'function') {
+                    RenderEngines[wp.renderer](ctx, canvas.width, canvas.height);
+                }
+
+                const dataUrl = canvas.toDataURL('image/png', 0.92);
+                renderedCache[cacheKey] = dataUrl;
+                return dataUrl;
+            } catch (err) {
+                console.error("Render error for", wp.id, err);
+                return '';
+            }
+        }
+
+        function getWallpaperDataURL(wp, isThumbnail = false) {
+            try {
+                const activeSource = customCardPhotos[wp.id] || null;
+                const cacheKey = `${wp.id}_${isThumbnail ? 'thumb' : 'hd'}_${activeSource ? 'custom' : 'proc'}`;
+                if (renderedCache[cacheKey]) return renderedCache[cacheKey];
+                if (activeSource) return activeSource;
+
+                const canvas = document.getElementById('hdRenderCanvas');
+                canvas.width = isThumbnail ? 450 : 1080;
+                canvas.height = isThumbnail ? 800 : 1920;
+                const ctx = canvas.getContext('2d');
+
+                if (wp.renderer && typeof RenderEngines[wp.renderer] === 'function') {
+                    RenderEngines[wp.renderer](ctx, canvas.width, canvas.height);
+                }
+
+                const dataUrl = canvas.toDataURL('image/png', 0.92);
+                renderedCache[cacheKey] = dataUrl;
+                return dataUrl;
+            } catch (err) {
+                return '';
+            }
+        }
+
+        function renderWallpaperGrid() {
+            const grid = document.getElementById('wallpaperGrid');
+            const emptyState = document.getElementById('emptyState');
+            if (!grid || !emptyState) return;
+
+            const filtered = WALLPAPERS.filter(wp => {
+                const matchCat = currentCategory === "Semua" || wp.category === currentCategory;
+                const matchSearch = wp.title.toLowerCase().includes(searchQuery) || wp.category.toLowerCase().includes(searchQuery);
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(wp => createWallpaperCardHTML(wp)).join('');
+            try { if (window.lucide) lucide.createIcons(); } catch (e) {}
+
+            filtered.forEach((wp, idx) => {
+                setTimeout(async () => {
+                    try {
+                        const imgEl = document.getElementById(`img-${wp.id}`);
+                        if (imgEl) {
+                            const src = await getWallpaperDataURLAsync(wp, true);
+                            if (src) imgEl.src = src;
+                        }
+                    } catch (e) {}
+                }, idx * 20);
+            });
+        }
+
+        function createWallpaperCardHTML(wp) {
+            const isFav = favorites.includes(wp.id);
+            const hasCustomPhoto = Boolean(customCardPhotos[wp.id]);
+            const initialSrc = getWallpaperDataURL(wp, true);
+            return `
+                <div class="bg-white rounded-2xl comic-box overflow-hidden comic-card flex flex-col relative group">
+                    <!-- Badge Tag -->
+                    <span class="absolute top-2.5 left-2.5 z-10 ${hasCustomPhoto ? 'bg-[#00E5FF]' : 'bg-[#FFE600]'} text-[#111111] text-[10px] font-black px-2 py-0.5 rounded-md border-2 border-[#111111] shadow-[2px_2px_0_#111111]">
+                        ${hasCustomPhoto ? 'FOTO GALERI' : wp.tag}
+                    </span>
+
+                    <!-- Top Right Action Buttons: Ganti Foto & Favorit -->
+                    <div class="absolute top-2.5 right-2.5 z-10 flex items-center gap-1.5">
+                        <button onclick="event.stopPropagation(); triggerReplaceCardPhoto('${wp.id}')" title="Ganti Foto dari Galeri"
+                            class="w-8 h-8 rounded-lg bg-[#FFE600] border-2 border-[#111111] shadow-[2px_2px_0_#111111] flex items-center justify-center active:scale-90">
+                            <i data-lucide="camera" class="w-4 h-4 text-[#111111] stroke-[2.5]"></i>
+                        </button>
+                        <button onclick="event.stopPropagation(); toggleFavorite('${wp.id}')" title="Favorit"
+                            class="w-8 h-8 rounded-lg bg-white border-2 border-[#111111] shadow-[2px_2px_0_#111111] flex items-center justify-center active:scale-90">
+                            <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-[#FF2A5F] text-[#FF2A5F]' : 'text-[#111111]'}"></i>
+                        </button>
+                    </div>
+
+                    <!-- Thumbnail Container (9:16) -->
+                    <div onclick="openWallpaperPreview('${wp.id}')" class="aspect-[9/16] w-full bg-[#1a1a1a] cursor-pointer overflow-hidden relative">
+                        <img id="img-${wp.id}" src="${initialSrc}" alt="${wp.title}" 
+                            class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+                    </div>
+
+                    <!-- Card Footer -->
+                    <div onclick="openWallpaperPreview('${wp.id}')" class="p-2.5 bg-white border-t-[3px] border-[#111111] cursor-pointer flex items-center justify-between">
+                        <div class="truncate pr-1">
+                            <h3 class="font-comic text-base tracking-wide truncate leading-tight">${wp.title}</h3>
+                            <span class="text-[10px] font-extrabold text-gray-500 uppercase">${wp.category} • HD</span>
+                        </div>
+                        <div class="w-7 h-7 rounded-lg bg-[#00E5FF] border-2 border-[#111111] flex items-center justify-center shrink-0">
+                            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- 6. FITUR FAVORIT ---
+        function toggleFavorite(id) {
+            const idx = favorites.indexOf(id);
+            if (idx === -1) {
+                favorites.push(id);
+                showToast("Ditambahkan ke Favorit!");
+            } else {
+                favorites.splice(idx, 1);
+                showToast("Dihapus dari Favorit");
+            }
+            safeWriteStorage('wh_favorites', favorites);
+            updateFavBadge();
+            renderWallpaperGrid();
+
+            const favView = document.getElementById('view-favorites');
+            if (favView && !favView.classList.contains('hidden')) {
+                renderFavoritesGrid();
+            }
+            updateModalFavButton();
+        }
+
+        function updateFavBadge() {
+            const count = favorites.length;
+            const badge = document.getElementById('favCountBadge');
+            const navPill = document.getElementById('navFavPill');
+            if (badge) badge.textContent = count;
+            if (navPill) {
+                navPill.textContent = count;
+                if (count > 0) {
+                    navPill.classList.remove('hidden');
+                } else {
+                    navPill.classList.add('hidden');
+                }
+            }
+        }
+
+        function renderFavoritesGrid() {
+            const grid = document.getElementById('favoritesGrid');
+            const emptyState = document.getElementById('emptyFavState');
+            if (!grid || !emptyState) return;
+
+            const favItems = WALLPAPERS.filter(wp => favorites.includes(wp.id));
+            if (favItems.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = favItems.map(wp => createWallpaperCardHTML(wp)).join('');
+            try { if (window.lucide) lucide.createIcons(); } catch (e) {}
+
+            favItems.forEach(async (wp) => {
+                try {
+                    const imgEl = document.getElementById(`img-${wp.id}`);
+                    if (imgEl) imgEl.src = await getWallpaperDataURLAsync(wp, true);
+                } catch (e) {}
+            });
+        }
+
+        // --- 7. FITUR GANTI FOTO KARTU WALLPAPER (GALERI HP) ---
+        function triggerReplaceCardPhoto(wpId) {
+            pendingReplaceWallpaperId = wpId;
+            const input = document.getElementById('cardPhotoReplaceInput');
+            if (input) {
+                input.value = '';
+                input.click();
+            }
+        }
+
+        function triggerReplaceCurrentModalPhoto() {
+            if (!activeModalWallpaper || activeModalWallpaper.type !== 'preset') return;
+            triggerReplaceCardPhoto(activeModalWallpaper.data.id);
+        }
+
+        function handleCardPhotoReplace(event) {
+            try {
+                const file = event.target.files[0];
+                if (!file || !pendingReplaceWallpaperId) return;
+
+                const wpId = pendingReplaceWallpaperId;
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.onload = async function() {
+                        try {
+                            // Kompresi aman ke canvas HD agar muat di localStorage tanpa QuotaExceededError
+                            const tempCanvas = document.createElement('canvas');
+                            tempCanvas.width = 720;
+                            tempCanvas.height = 1280;
+                            const tCtx = tempCanvas.getContext('2d');
+                            drawCoverImageToCanvas(tCtx, img, 720, 1280);
+                            const compressedDataUrl = tempCanvas.toDataURL('image/jpeg', 0.82);
+
+                            customCardPhotos[wpId] = compressedDataUrl;
+                            const saved = safeWriteStorage('wh_custom_card_photos', customCardPhotos);
+                            if (!saved) {
+                                showToast("Memori penuh, foto aktif untuk sesi ini.");
+                            }
+
+                            Object.keys(renderedCache).forEach(k => {
+                                if (k.startsWith(wpId + '_')) delete renderedCache[k];
+                            });
+
+                            renderWallpaperGrid();
+                            const favView = document.getElementById('view-favorites');
+                            if (favView && !favView.classList.contains('hidden')) {
+                                renderFavoritesGrid();
+                            }
+
+                            const wpObj = WALLPAPERS.find(w => w.id === wpId);
+                            if (wpObj) {
+                                const hdUrl = await getWallpaperDataURLAsync(wpObj, false);
+                                if (autoPasangState.activeWallpaperId === wpId) {
+                                    syncAutoActiveDisplayWithSrc(wpObj, hdUrl);
+                                }
+                                const modal = document.getElementById('previewModal');
+                                if (modal && !modal.classList.contains('hidden') && activeModalWallpaper && activeModalWallpaper.data && activeModalWallpaper.data.id === wpId) {
+                                    document.getElementById('modalWallpaperImg').src = hdUrl;
+                                }
+                            }
+
+                            showToast("Foto wallpaper berhasil diganti!");
+                        } catch (err) {
+                            showToast("Gagal memproses gambar.");
+                        }
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            } catch (err) {
+                showToast("Gagal membuka galeri.");
+            }
+        }
+
+        // --- 8. MODAL FULLSCREEN LOCKSCREEN PREVIEW & ACTIONS ---
+        function openWallpaperPreview(id) {
+            const wp = WALLPAPERS.find(w => w.id === id);
+            if (!wp) return;
+
+            activeModalWallpaper = { type: 'preset', data: wp };
+            showToast("Merender kualitas HD 1080x1920...");
+
+            setTimeout(async () => {
+                try {
+                    const hdUrl = await getWallpaperDataURLAsync(wp, false);
+                    document.getElementById('modalWallpaperImg').src = hdUrl;
+                    updateModalFavButton();
+                    document.getElementById('previewModal').classList.remove('hidden');
+                    document.getElementById('modalFavBtn').classList.remove('hidden');
+                    document.getElementById('modalReplaceBtn').classList.remove('hidden');
+                    document.getElementById('modalSetActiveBtn').classList.remove('hidden');
+                } catch (e) {}
+            }, 30);
+        }
+
+        function closePreviewModal() {
+            const modal = document.getElementById('previewModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function toggleLockscreenOverlay() {
+            isLockscreenVisible = !isLockscreenVisible;
+            const overlay = document.getElementById('lockscreenOverlay');
+            const btnText = document.getElementById('clockBtnText');
+            if (overlay) {
+                overlay.style.opacity = isLockscreenVisible ? '1' : '0';
+            }
+            if (btnText) {
+                btnText.textContent = isLockscreenVisible ? 'Jam' : 'Tampil';
+            }
+        }
+
+        function toggleModalFavorite() {
+            if (!activeModalWallpaper || activeModalWallpaper.type !== 'preset') return;
+            toggleFavorite(activeModalWallpaper.data.id);
+        }
+
+        function updateModalFavButton() {
+            const icon = document.getElementById('modalFavIcon');
+            if (!icon || !activeModalWallpaper || activeModalWallpaper.type !== 'preset') return;
+            const isFav = favorites.includes(activeModalWallpaper.data.id);
+            if (isFav) {
+                icon.classList.add('fill-[#FF2A5F]', 'text-[#FF2A5F]');
+            } else {
+                icon.classList.remove('fill-[#FF2A5F]', 'text-[#FF2A5F]');
+            }
+        }
+
+        async function setCurrentModalAsActive() {
+            if (!activeModalWallpaper || activeModalWallpaper.type !== 'preset') return;
+            const wp = activeModalWallpaper.data;
+            autoPasangState.activeWallpaperId = wp.id;
+            const hdUrl = await getWallpaperDataURLAsync(wp, false);
+            syncAutoActiveDisplayWithSrc(wp, hdUrl);
+            tryNativeAndroidWallpaperBridge(hdUrl, autoPasangState.target);
+            showToast(`Aktif: ${wp.title} (${autoPasangState.target})`);
+        }
+
+        async function getActiveModalDataUrl() {
+            if (!activeModalWallpaper) return '';
+            if (activeModalWallpaper.type === 'custom') {
+                return getCustomHDDataURL();
+            }
+            return await getWallpaperDataURLAsync(activeModalWallpaper.data, false);
+        }
+
+        async function downloadCurrentModalWallpaper() {
+            const dataUrl = await getActiveModalDataUrl();
+            if (!dataUrl) return;
+            const fileName = activeModalWallpaper.type === 'custom'
+                ? 'WallpaperHub_Custom_3DComic_HD.png'
+                : `WallpaperHub_${activeModalWallpaper.data.title.replace(/[^a-zA-Z0-9]/g, '_')}_HD.png`;
+            triggerDownload(dataUrl, fileName);
+        }
+
+        async function shareOrDownloadCurrentWallpaper() {
+            const dataUrl = await getActiveModalDataUrl();
+            if (!dataUrl) return;
+
+            // Jika berjalan di dalam WebView Android APK dengan Bridge
+            if (tryNativeAndroidWallpaperBridge(dataUrl, autoPasangState.target)) {
+                showToast(`Wallpaper terpasang ke ${autoPasangState.target}!`);
+                return;
+            }
+
+            try {
+                const res = await fetch(dataUrl);
+                const blob = await res.blob();
+                const file = new File([blob], 'WallpaperHub_HD.png', { type: 'image/png' });
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    await navigator.share({
+                        title: 'Wallpaper Hub 3D Comic',
+                        text: 'Terapkan sebagai Wallpaper HP',
+                        files: [file]
+                    });
+                    showToast("Pilih Galeri/Wallpaper di menu Bagikan!");
+                    return;
+                }
+            } catch (e) {}
+
+            // Fallback ke unduh langsung
+            await downloadCurrentModalWallpaper();
+            showToast("Gambar diunduh! Buka Galeri untuk memasang wallpaper.");
+        }
+
+        function triggerDownload(dataUrl, filename) {
+            try {
+                const link = document.createElement('a');
+                link.href = dataUrl;
+                link.download = filename;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                showToast("Mengunduh Wallpaper HD (PNG)...");
+            } catch (e) {
+                showToast("Gagal mengunduh gambar.");
+            }
+        }
+
+        // --- 9. AUTO PASANG WALLPAPER ENGINE & BRIDGE APK ---
+        function getAutoPoolWallpapers() {
+            if (autoPasangState.source === 'favorites') {
+                const favs = WALLPAPERS.filter(w => favorites.includes(w.id));
+                return favs.length > 0 ? favs : WALLPAPERS;
+            }
+            if (autoPasangState.source === '3D Comic' || autoPasangState.source === 'Anime') {
+                const catItems = WALLPAPERS.filter(w => w.category === autoPasangState.source);
+                return catItems.length > 0 ? catItems : WALLPAPERS;
+            }
+            return WALLPAPERS;
+        }
+
+        function toggleAutoPasang() {
+            autoPasangState.enabled = !autoPasangState.enabled;
+            if (autoPasangState.enabled) {
+                const intervalVal = parseInt(document.getElementById('autoIntervalSelect').value, 10);
+                autoPasangState.intervalSec = intervalVal;
+                autoPasangState.remainingSec = intervalVal;
+                startAutoTimer();
+                showToast("Auto Pasang Wallpaper AKTIF!");
+            } else {
+                stopAutoTimer();
+                showToast("Auto Pasang dimatikan.");
+            }
+            updateAutoPasangUI();
+        }
+
+        function handleAutoSettingsChange() {
+            autoPasangState.intervalSec = parseInt(document.getElementById('autoIntervalSelect').value, 10);
+            autoPasangState.target = document.getElementById('autoTargetSelect').value;
+            autoPasangState.source = document.getElementById('autoSourceSelect').value;
+            autoPasangState.remainingSec = autoPasangState.intervalSec;
+
+            if (autoPasangState.enabled) {
+                startAutoTimer();
+            }
+            const currentWp = WALLPAPERS.find(w => w.id === autoPasangState.activeWallpaperId) || WALLPAPERS[0];
+            syncAutoActiveDisplayWithSrc(currentWp, getWallpaperDataURL(currentWp, true));
+            updateAutoPasangUI();
+        }
+
+        function startAutoTimer() {
+            stopAutoTimer();
+            if (autoPasangState.intervalSec <= 0) {
+                applyNextWallpaperNow(true);
+                return;
+            }
+            autoPasangState.timerId = setInterval(() => {
+                if (!autoPasangState.enabled) return;
+                autoPasangState.remainingSec -= 1;
+                if (autoPasangState.remainingSec <= 0) {
+                    autoPasangState.remainingSec = autoPasangState.intervalSec;
+                    applyNextWallpaperNow(true);
+                }
+                updateAutoPasangUI();
+            }, 1000);
+        }
+
+        function stopAutoTimer() {
+            if (autoPasangState.timerId) {
+                clearInterval(autoPasangState.timerId);
+                autoPasangState.timerId = null;
+            }
+        }
+
+        function updateAutoPasangUI() {
+            const badge = document.getElementById('autoStatusBadge');
+            const toggleBtn = document.getElementById('autoToggleBtn');
+            const countdownText = document.getElementById('autoCountdownText');
+
+            if (autoPasangState.enabled) {
+                if (badge) {
+                    badge.textContent = 'ON';
+                    badge.className = 'bg-[#00FF66] text-[#111111] text-[10px] font-black px-2 py-0.5 rounded border-2 border-[#111111]';
+                }
+                if (toggleBtn) {
+                    toggleBtn.textContent = 'MATIKAN';
+                    toggleBtn.className = 'px-3.5 py-2 rounded-xl comic-box-sm comic-btn font-comic text-base tracking-wider bg-[#FF2A5F] text-white shrink-0';
+                }
+                if (countdownText) {
+                    countdownText.textContent = autoPasangState.intervalSec > 0
+                        ? `Ganti otomatis dalam ${autoPasangState.remainingSec} detik`
+                        : 'Mode Manual / Instan aktif';
+                }
+            } else {
+                if (badge) {
+                    badge.textContent = 'OFF';
+                    badge.className = 'bg-gray-200 text-[#111111] text-[10px] font-black px-2 py-0.5 rounded border-2 border-[#111111]';
+                }
+                if (toggleBtn) {
+                    toggleBtn.textContent = 'AKTIFKAN';
+                    toggleBtn.className = 'px-3.5 py-2 rounded-xl comic-box-sm comic-btn font-comic text-base tracking-wider bg-[#FFE600] text-[#111111] shrink-0';
+                }
+                if (countdownText) {
+                    countdownText.textContent = 'Jadwal mati • Siap berganti otomatis';
+                }
+            }
+        }
+
+        async function applyNextWallpaperNow(notifyUser = true) {
+            const pool = getAutoPoolWallpapers();
+            if (pool.length === 0) return;
+
+            autoPasangState.currentIndex = (autoPasangState.currentIndex + 1) % pool.length;
+            const nextWp = pool[autoPasangState.currentIndex];
+            autoPasangState.activeWallpaperId = nextWp.id;
+
+            const hdUrl = await getWallpaperDataURLAsync(nextWp, false);
+            syncAutoActiveDisplayWithSrc(nextWp, hdUrl);
+            tryNativeAndroidWallpaperBridge(hdUrl, autoPasangState.target);
+
+            const modal = document.getElementById('previewModal');
+            if (modal && !modal.classList.contains('hidden')) {
+                activeModalWallpaper = { type: 'preset', data: nextWp };
+                document.getElementById('modalWallpaperImg').src = hdUrl;
+                updateModalFavButton();
+            }
+
+            if (notifyUser) {
+                showToast(`Auto Pasang: ${nextWp.title} (${autoPasangState.target})`);
+            }
+        }
+
+        function syncAutoActiveDisplayWithSrc(wp, imgSrc) {
+            if (!wp) return;
+            const thumbEl = document.getElementById('autoActiveThumb');
+            const titleEl = document.getElementById('autoActiveTitle');
+            const metaEl = document.getElementById('autoActiveMeta');
+            const lockBadge = document.getElementById('lockTargetBadge');
+
+            if (thumbEl && imgSrc) thumbEl.src = imgSrc;
+            if (titleEl) titleEl.textContent = wp.title;
+            if (metaEl) metaEl.textContent = `Target: ${autoPasangState.target} • HD 1080x1920`;
+            if (lockBadge) lockBadge.textContent = `Terkunci • ${autoPasangState.target}`;
+        }
+
+        function openAutoActiveInModal() {
+            openWallpaperPreview(autoPasangState.activeWallpaperId);
+        }
+
+        function tryNativeAndroidWallpaperBridge(base64Png, target) {
+            try {
+                if (window.AndroidWallpaperBridge && typeof window.AndroidWallpaperBridge.setWallpaper === 'function') {
+                    window.AndroidWallpaperBridge.setWallpaper(base64Png, target);
+                    return true;
+                }
+            } catch (e) {}
+            return false;
+        }
+
+        function openApkBridgeModal() {
+            const modal = document.getElementById('apkBridgeModal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeApkBridgeModal() {
+            const modal = document.getElementById('apkBridgeModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function copyKotlinBridgeCode() {
+            const codeEl = document.getElementById('kotlinBridgeCode');
+            if (!codeEl) return;
+            const text = codeEl.textContent;
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast("Kode Kotlin Bridge APK disalin!");
+            } catch (e) {
+                showToast("Gagal menyalin kode.");
+            }
+        }
+
+        // --- 10. STUDIO BUAT WALLPAPER CUSTOM ---
+        function setCustomStyle(style) {
+            customState.style = style;
+            document.querySelectorAll('.style-btn').forEach(btn => {
+                if (btn.dataset.style === style) {
+                    btn.classList.remove('bg-white');
+                    btn.classList.add('bg-[#FFE600]');
+                } else {
+                    btn.classList.remove('bg-[#FFE600]');
+                    btn.classList.add('bg-white');
+                }
+            });
+            renderCustomPreview();
+        }
+
+        function setCustomPalette(c1, c2) {
+            customState.color1 = c1;
+            customState.color2 = c2;
+            renderCustomPreview();
+        }
+
+        function handleCustomImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    customState.uploadedImg = img;
+                    document.getElementById('uploadFileName').textContent = file.name;
+                    document.getElementById('clearUploadBtn').classList.remove('hidden');
+                    renderCustomPreview();
+                    showToast("Foto dimuat ke Studio Komik!");
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearUploadedImage() {
+            customState.uploadedImg = null;
+            document.getElementById('customImageInput').value = '';
+            document.getElementById('uploadFileName').textContent = 'Beri efek bingkai & halftone komik!';
+            document.getElementById('clearUploadBtn').classList.add('hidden');
+            renderCustomPreview();
+        }
+
+        function drawCustomWallpaperToCanvas(canvas) {
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+            const textInput = document.getElementById('customTextInput');
+            const frameCheck = document.getElementById('customFrameCheck');
+            const textVal = textInput ? textInput.value.trim() : 'BOOM! HERO';
+            const hasFrame = frameCheck ? frameCheck.checked : true;
+
+            ctx.clearRect(0, 0, w, h);
+
+            if (customState.uploadedImg) {
+                drawCoverImageToCanvas(ctx, customState.uploadedImg, w, h);
+                ctx.fillStyle = customState.color1 + '33';
+                ctx.fillRect(0, 0, w, h);
+                CanvasHelpers.drawHalftoneOverlay(ctx, w, h, 'rgba(0,0,0,0.22)', w * 0.025);
+            } else {
+                const grad = ctx.createLinearGradient(0, 0, w, h);
+                grad.addColorStop(0, customState.color1);
+                grad.addColorStop(1, customState.color2);
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, w, h);
+
+                if (customState.style === 'halftone3d') {
+                    CanvasHelpers.drawHalftoneOverlay(ctx, w, h, 'rgba(17,17,17,0.24)', w * 0.032);
+                    CanvasHelpers.draw3DBox(ctx, w * 0.15, h * 0.2, w * 0.22, w * 0.22, '#00E5FF', -0.2);
+                    CanvasHelpers.draw3DBox(ctx, w * 0.65, h * 0.72, w * 0.25, w * 0.25, '#FFE600', 0.25);
+                } else if (customState.style === 'cybergrid') {
+                    CanvasHelpers.drawPerspectiveGrid(ctx, w, h, 'rgba(255,255,255,0.45)');
+                    CanvasHelpers.draw3DBox(ctx, w * 0.65, h * 0.18, w * 0.2, w * 0.2, '#FFE600', 0.18);
+                } else if (customState.style === 'sunburst') {
+                    CanvasHelpers.drawSunburst(ctx, w / 2, h / 2, h, 'rgba(255,255,255,0.28)');
+                    CanvasHelpers.drawHalftoneOverlay(ctx, w, h, 'rgba(17,17,17,0.16)', w * 0.028);
+                }
+            }
+
+            if (hasFrame) {
+                const pad = w * 0.045;
+                ctx.strokeStyle = '#111111';
+                ctx.lineWidth = w * 0.018;
+                ctx.strokeRect(pad, pad, w - pad * 2, h - pad * 2);
+
+                ctx.strokeStyle = '#FFFFFF';
+                ctx.lineWidth = w * 0.005;
+                ctx.strokeRect(pad + w * 0.012, pad + w * 0.012, w - (pad + w * 0.012) * 2, h - (pad + w * 0.012) * 2);
+
+                ctx.save();
+                ctx.translate(w * 0.23, h * 0.11);
+                ctx.rotate(-0.08);
+                ctx.fillStyle = '#111111';
+                ctx.fillRect(-w * 0.14 + 8, -h * 0.025 + 8, w * 0.28, h * 0.05);
+                ctx.fillStyle = '#FFE600';
+                ctx.fillRect(-w * 0.14, -h * 0.025, w * 0.28, h * 0.05);
+                ctx.strokeStyle = '#111111';
+                ctx.lineWidth = w * 0.006;
+                ctx.strokeRect(-w * 0.14, -h * 0.025, w * 0.28, h * 0.05);
+                ctx.fillStyle = '#111111';
+                ctx.font = `900 ${Math.round(w * 0.035)}px "Chakra Petch", sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('ISSUE #01', 0, 0);
+                ctx.restore();
+            }
+
+            if (textVal) {
+                CanvasHelpers.drawComicText(ctx, textVal.toUpperCase(), w / 2, h * 0.52, w * 0.13, '#FFFFFF', '#111111', -0.06);
+            }
+        }
+
+        function renderCustomPreview() {
+            const canvas = document.getElementById('customPreviewCanvas');
+            drawCustomWallpaperToCanvas(canvas);
+        }
+
+        function getCustomHDDataURL() {
+            const hdCanvas = document.getElementById('hdRenderCanvas');
+            hdCanvas.width = 1080;
+            hdCanvas.height = 1920;
+            drawCustomWallpaperToCanvas(hdCanvas);
+            return hdCanvas.toDataURL('image/png', 0.95);
+        }
+
+        function previewCustomFullscreen() {
+            activeModalWallpaper = { type: 'custom' };
+            const hdUrl = getCustomHDDataURL();
+            document.getElementById('modalWallpaperImg').src = hdUrl;
+            document.getElementById('modalFavBtn').classList.add('hidden');
+            document.getElementById('modalReplaceBtn').classList.add('hidden');
+            document.getElementById('modalSetActiveBtn').classList.add('hidden');
+            document.getElementById('previewModal').classList.remove('hidden');
+        }
+
+        function downloadCustomWallpaper() {
+            const hdUrl = getCustomHDDataURL();
+            triggerDownload(hdUrl, 'WallpaperHub_Custom_3DComic_HD.png');
+        }
+
+        // --- 11. TOAST HELPER ---
+        let toastTimeout = null;
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            const text = document.getElementById('toastMessage');
+            if (!box || !text) return;
+            text.textContent = msg;
+            box.classList.remove('hidden');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 2400);
+        }
+
+        // --- 12. MESIN RENDER PROSEDURAL 12 WALLPAPER HD (1080x1920) ---
+        const CanvasHelpers = {
+            drawHalftoneOverlay(ctx, w, h, color, spacing) {
+                ctx.fillStyle = color;
+                const radius = spacing * 0.26;
+                for (let y = 0; y < h; y += spacing) {
+                    const offsetX = (Math.floor(y / spacing) % 2) * (spacing / 2);
+                    for (let x = 0; x < w; x += spacing) {
+                        ctx.beginPath();
+                        ctx.arc(x + offsetX, y, radius, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+            },
+            drawSunburst(ctx, cx, cy, radius, color) {
+                ctx.save();
+                ctx.fillStyle = color;
+                const rays = 24;
+                for (let i = 0; i < rays; i++) {
+                    if (i % 2 === 0) {
+                        const a1 = (i / rays) * Math.PI * 2;
+                        const a2 = ((i + 1) / rays) * Math.PI * 2;
+                        ctx.beginPath();
+                        ctx.moveTo(cx, cy);
+                        ctx.arc(cx, cy, radius * 1.5, a1, a2);
+                        ctx.closePath();
+                        ctx.fill();
+                    }
+                }
+                ctx.restore();
+            },
+            draw3DBox(ctx, x, y, size, height, color, angle) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(angle);
+                const offset = size * 0.18;
+                ctx.fillStyle = '#111111';
+                ctx.fillRect(offset, offset, size, height);
+                ctx.fillStyle = color;
+                ctx.fillRect(0, 0, size, height);
+                ctx.strokeStyle = '#111111';
+                ctx.lineWidth = size * 0.05;
+                ctx.strokeRect(0, 0, size, height);
+                ctx.restore();
+            },
+            drawPerspectiveGrid(ctx, w, h, color) {
+                ctx.save();
+                ctx.strokeStyle = color;
+                ctx.lineWidth = w * 0.004;
+                const horizon = h * 0.55;
+                for (let i = 1; i <= 14; i++) {
+                    const y = horizon + Math.pow(i / 14, 2.2) * (h - horizon);
+                    ctx.beginPath();
+                    ctx.moveTo(0, y);
+                    ctx.lineTo(w, y);
+                    ctx.stroke();
+                }
+                for (let i = -8; i <= 8; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo(w / 2 + i * (w * 0.04), horizon);
+                    ctx.lineTo(w / 2 + i * (w * 0.22), h);
+                    ctx.stroke();
+                }
+                ctx.restore();
+            },
+            drawComicText(ctx, text, x, y, size, fill, outline = '#111111', rot = -0.08) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(rot);
+                ctx.font = `900 ${size}px "Bangers", Impact, sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                const depth = Math.round(size * 0.14);
+                ctx.fillStyle = outline;
+                for (let i = depth; i > 0; i--) {
+                    ctx.fillText(text, i, i);
+                }
+                ctx.strokeStyle = outline;
+                ctx.lineWidth = size * 0.12;
+                ctx.lineJoin = 'round';
+                ctx.strokeText(text, 0, 0);
+                ctx.fillStyle = fill;
+                ctx.fillText(text, 0, 0);
+                ctx.restore();
+            }
+        };
+
+        const RenderEngines = {
+            // 1. COMIC BOOM! (3D COMIC)
+            renderComicPop3D(ctx, w, h) {
+                const grad = ctx.createLinearGradient(0, 0, 0, h);
+                grad.addColorStop(0, '#FFE600');
+                grad.addColorStop(1, '#FF9900');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, w, h);
+
+                CanvasHelpers.drawSunburst(ctx, w / 2, h * 0.48, h, 'rgba(255,255,255,0.35)');
+                CanvasHelpers.drawHalftoneOverlay(ctx, w, h, 'rgba(17,17,17,0.18)', w * 0.03);
+
+                ctx.save();
+                ctx.translate(w / 2, h * 0.48);
+                const spikes = 16;
+                const outerR = w * 0.42;
+                const innerR = w * 0.26;
+                ctx.beginPath();
+                for (let i = 0; i < spikes * 2; i++) {
+                    const r = i % 2 === 0 ? outerR : innerR;
+                    const a = (i / (spikes * 2)) * Math.PI * 2;
+                    ctx.lineTo(Math.cos(a) * r + w * 0.025, Math.sin(a) * r + w * 0.025);
+                }
+                ctx.closePath();
+                ctx.fillStyle = '#111111';
+                ctx.fill();
+
+                ctx.beginPath();
+                for (let i = 0; i < spikes * 2; i++) {
+                    const r = i % 2 === 0 ? outerR : innerR;
+                    const a = (i / (spikes * 2)) * Math.PI * 2;
+                    ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+                }
+                ctx.closePath();
+                ctx.fillStyle = '#00E5FF';
+                ctx.fill();
+                ctx.lineWidth = w * 0.015;
+                ctx.strokeStyle = '#111111';
+                ctx.stroke();
+                ctx.restore();
+
+                CanvasHelpers.drawComicText(ctx, 'BOOM!', w / 2, h * 0.48, w * 0.23, '#FF2A5F');
+                CanvasHelpers.draw3DBox(ctx, w * 0.14, h * 0.16, w * 0.16, w * 0.16, '#FF2A5F', -0.25);
+                CanvasHelpers.draw3DBox(ctx, w * 0.72, h * 0.76, w * 0.18, w * 0.18, '#8A2BE2', 0.3);
+            },
+
+            // 2. SUPER HERO POP (3D COMIC)
+            renderComicExplosion(ctx, w, h) {
+                ctx.fillStyle = '#00E5FF';
+                ctx.fillRect(0, 0, w, h);
+                CanvasHelpers.drawSunburst(ctx, w / 2, h / 2, h, '#FFE600');
+                CanvasHelpers.drawHalftoneOverlay(ctx, w, h, 'rgba(17,17,17,0.15)', w * 0.028);
+
+                ctx.save();
+                ctx.translate(w / 2, h / 2);
+                ctx.fillStyle = '#111111';
+                ctx.beginPath();
+                ctx.ellipse(w * 0.02, w * 0.02, w * 0.4, h * 0.14, -0.05, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.beginPath();
+                ctx.ellipse(0, 0, w * 0.4, h * 0.14, -0.05, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.lineWidth = w * 0.015;
+                ctx.strokeStyle = '#111111';
+                ctx.stroke();
+                ctx.restore();
+
+                CanvasHelpers.drawComicText(ctx, 'HERO!', w / 2, h / 2, w * 0.22, '#FF2A5F');
+            },
+
+            // 3. NEON TOKYO 2099 (CYBERPUNK)
+            renderCyberpunkCity(ctx, w, h) {
+                const sky = ctx.createLinearGradient(0, 0, 0, h);
+                sky.addColorStop(0, '#090014');
+                sky.addColorStop(0.5, '#240046');
+                sky.addColorStop(1, '#FF007F');
+                ctx.fillStyle = sky;
+                ctx.fillRect(0, 0, w, h);
+
+                const moonGrad = ctx.createLinearGradient(0, h * 0.15, 0, h * 0.45);
+                moonGrad.addColorStop(0, '#00E5FF');
+                moonGrad.addColorStop(1, '#FF2A5F');
+                ctx.fillStyle = moonGrad;
+                ctx.beginPath();
+                ctx.arc(w / 2, h * 0.3, w * 0.28, 0, Math.PI * 2);
+                ctx.fill();
+
+                const buildings = 9;
+                for (let i = 0; i < buildings; i++) {
+                    const bw = w / buildings + w * 0.03;
+                    const bh = h * (0.28 + ((i * 37) % 35) / 100);
+                    const bx = i * (w / buildings) - w * 0.01;
+                    const by = h - bh;
+
+                    ctx.fillStyle = '#0D061A';
+                    ctx.fillRect(bx, by, bw, bh);
+                    ctx.strokeStyle = i % 2 === 0 ? '#00E5FF' : '#FF2A5F';
+                    ctx.lineWidth = w * 0.004;
+                    ctx.strokeRect(bx, by, bw, bh);
+
+                    ctx.fillStyle = i % 2 === 0 ? '#FFE600' : '#00E5FF';
+                    for (let wy = by + h * 0.02; wy < h - h * 0.05; wy += h * 0.025) {
+                        if ((Math.floor(wy) + i) % 3 !== 0) {
+                            ctx.fillRect(bx + bw * 0.25, wy, bw * 0.18, h * 0.01);
+                            ctx.fillRect(bx + bw * 0.58, wy, bw * 0.18, h * 0.01);
+                        }
+                    }
+                }
+                CanvasHelpers.drawComicText(ctx, 'CYBER 2099', w / 2, h * 0.14, w * 0.13, '#00E5FF', '#111111', 0);
+            },
+
+            // 4. CYBER SAMURAI (CYBERPUNK)
+            renderCyberMatrix(ctx, w, h) {
+                ctx.fillStyle = '#050A0E';
+                ctx.fillRect(0, 0, w, h);
+
+                ctx.fillStyle = '#00FF66';
+                ctx.font = `bold ${Math.round(w * 0.032)}px monospace`;
+                const chars = "01アイウエオカキクケコZAP3D";
+                const cols = 22;
+                for (let c = 0; c < cols; c++) {
+                    const x = (c / cols) * w + w * 0.01;
+                    const rows = 32;
+                    for (let r = 0; r < rows; r++) {
+                        if ((c * 13 + r * 7) % 5 !== 0) {
+                            ctx.globalAlpha = (r / rows) * 0.85;
+                            const ch = chars[(c + r) % chars.length];
+                            ctx.fillText(ch, x, (r / rows) * h);
+                        }
+                    }
+                }
+                ctx.globalAlpha = 1;
+                CanvasHelpers.drawComicText(ctx, 'SAMURAI 3D', w / 2, h * 0.5, w * 0.15, '#00FF66', '#050A0E', 0);
+            },
+
+            // 5. CRIMSON SLASH (ANIME - Bulan Purnama Merah, Gerbang Torii Siluet Hitam, Tebasan Pedang Putih Diagonal)
+            renderAnimeCrimsonSlash(ctx, w, h) {
+                // Latar belakang gelap bertekstur halftone titik halus
+                ctx.fillStyle = '#121216';
+                ctx.fillRect(0, 0, w, h);
+                CanvasHelpers.drawHalftoneOverlay(ctx, w, h, 'rgba(255, 255, 255, 0.05)', w * 0.024);
+
+                const cx = w * 0.5;
+                const cy = h * 0.43;
+                const moonR = w * 0.29;
+
+                // Glow merah halus di belakang bulan
+                const moonGlow = ctx.createRadialGradient(cx, cy, moonR * 0.6, cx, cy, moonR * 1.45);
+                moonGlow.addColorStop(0, 'rgba(255, 42, 95, 0.28)');
+                moonGlow.addColorStop(1, 'rgba(255, 42, 95, 0)');
+                ctx.fillStyle = moonGlow;
+                ctx.beginPath();
+                ctx.arc(cx, cy, moonR * 1.45, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Bulan purnama merah menyala di tengah
+                ctx.save();
+                ctx.fillStyle = '#F2264B';
+                ctx.beginPath();
+                ctx.arc(cx, cy, moonR, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Tekstur halftone halus di atas bulan merah
+                ctx.clip();
+                CanvasHelpers.drawHalftoneOverlay(ctx, w, h, 'rgba(17, 17, 17, 0.14)', w * 0.02);
+                ctx.restore();
+
+                // Gerbang Torii siluet hitam di depan bagian bawah bulan
+                ctx.save();
+                ctx.fillStyle = '#0D0D10';
+                const toriiBaseY = cy + moonR * 1.38;
+                const toriiTopY = cy + moonR * 0.42;
+                const pillarOffset = moonR * 0.48;
+                const pillarW = w * 0.036;
+
+                // Dua tiang vertikal utama (Hashira)
+                ctx.fillRect(cx - pillarOffset - pillarW / 2, toriiTopY, pillarW, toriiBaseY - toriiTopY);
+                ctx.fillRect(cx + pillarOffset - pillarW / 2, toriiTopY, pillarW, toriiBaseY - toriiTopY);
+
+                // Palang atas melengkung (Kasagi)
+                ctx.beginPath();
+                ctx.moveTo(cx - moonR * 0.92, toriiTopY - h * 0.014);
+                ctx.quadraticCurveTo(cx, toriiTopY + h * 0.006, cx + moonR * 0.92, toriiTopY - h * 0.014);
+                ctx.lineTo(cx + moonR * 0.86, toriiTopY + h * 0.014);
+                ctx.quadraticCurveTo(cx, toriiTopY + h * 0.024, cx - moonR * 0.86, toriiTopY + h * 0.014);
+                ctx.closePath();
+                ctx.fill();
+
+                // Palang kedua di bawahnya (Nuki)
+                const nukiY = toriiTopY + h * 0.052;
+                ctx.fillRect(cx - moonR * 0.72, nukiY, moonR * 1.44, h * 0.016);
+
+                // Penyangga tengah (Gakuzuka)
+                ctx.fillRect(cx - pillarW * 0.4, toriiTopY + h * 0.01, pillarW * 0.8, h * 0.045);
+                ctx.restore();
+
+                // Garis tebasan pedang putih diagonal tajam membelah bulan dan torii
+                ctx.save();
+                const slashStartX = cx + moonR * 1.05;
+                const slashStartY = cy - moonR * 0.95;
+                const slashEndX = cx - moonR * 1.08;
+                const slashEndY = cy + moonR * 1.18;
+
+                // Glow putih-cyan tipis pada tebasan
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+                ctx.lineWidth = w * 0.022;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(slashStartX, slashStartY);
+                ctx.lineTo(slashEndX, slashEndY);
+                ctx.stroke();
+
+                // Bilah tebasan putih tajam meruncing di kedua ujung
+                ctx.fillStyle = '#FFFFFF';
+                const dx = slashEndX - slashStartX;
+                const dy = slashEndY - slashStartY;
+                const len = Math.hypot(dx, dy);
+                const nx = -dy / len;
+                const ny = dx / len;
+                const midX = (slashStartX + slashEndX) / 2;
+                const midY = (slashStartY + slashEndY) / 2;
+                const halfThick = w * 0.0085;
+
+                ctx.beginPath();
+                ctx.moveTo(slashStartX, slashStartY);
+                ctx.lineTo(midX + nx * halfThick, midY + ny * halfThick);
+                ctx.lineTo(slashEndX, slashEndY);
+                ctx.lineTo(midX - nx * halfThick, midY - ny * halfThick);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            },
+
+            // 6. CYBER KATANA (ANIME - Latar Ungu Gelap Halftone, Belah Ketupat Ganda Neon Cyan & Pink, Teks RONIN)
+            renderAnimeCyberKatana(ctx, w, h) {
+                // Latar ungu gelap bertekstur halftone komik
+                const bg = ctx.createLinearGradient(0, 0, 0, h);
+                bg.addColorStop(0, '#1D1233');
+                bg.addColorStop(0.5, '#261742');
+                bg.addColorStop(1, '#160D28');
+                ctx.fillStyle = bg;
+                ctx.fillRect(0, 0, w, h);
+
+                CanvasHelpers.drawHalftoneOverlay(ctx, w, h, 'rgba(255, 255, 255, 0.065)', w * 0.024);
+
+                const cx = w * 0.5;
+                const cy = h * 0.45;
+                const dSize = w * 0.31;
+
+                const drawDiamond = (offsetX, offsetY, strokeColor, glowColor) => {
+                    ctx.save();
+                    ctx.translate(cx + offsetX, cy + offsetY);
+                    ctx.beginPath();
+                    ctx.moveTo(0, -dSize);
+                    ctx.lineTo(dSize, 0);
+                    ctx.lineTo(0, dSize);
+                    ctx.lineTo(-dSize, 0);
+                    ctx.closePath();
+
+                    ctx.shadowColor = glowColor;
+                    ctx.shadowBlur = w * 0.025;
+                    ctx.strokeStyle = strokeColor;
+                    ctx.lineWidth = w * 0.018;
+                    ctx.lineJoin = 'miter';
+                    ctx.stroke();
+                    ctx.restore();
+                };
+
+                // Belah ketupat neon pink (lapisan belakang agak ke kanan bawah)
+                drawDiamond(w * 0.022, h * 0.012, '#FF2A85', 'rgba(255, 42, 133, 0.7)');
+
+                // Belah ketupat neon cyan (lapisan depan)
+                drawDiamond(0, 0, '#00E5FF', 'rgba(0, 229, 255, 0.75)');
+
+                // Teks "RONIN" miring bergaya komik/neon futuristik di tengah belah ketupat
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(-0.11);
+                ctx.transform(1, 0, -0.18, 1, 0, 0); // Efek italic tajam
+
+                const fontSize = Math.round(w * 0.145);
+                ctx.font = `900 ${fontSize}px "Bangers", "Chakra Petch", sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+
+                // Bayangan 3D tebal hitam & aksen neon
+                ctx.fillStyle = '#0B0614';
+                for (let d = Math.round(fontSize * 0.12); d > 0; d--) {
+                    ctx.fillText('RONIN', d, d);
+                }
+
+                ctx.strokeStyle = '#0B0614';
+                ctx.lineWidth = fontSize * 0.13;
+                ctx.lineJoin = 'round';
+                ctx.strokeText('RONIN', 0, 0);
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillText('RONIN', 0, 0);
+                ctx.restore();
+            },
+
+            // 7. PRISM LIQUID (ABSTRAK)
+            renderAbstractWaves(ctx, w, h) {
+                const colors = ['#8A2BE2', '#FF2A5F', '#FF6B00', '#FFE600', '#00E5FF'];
+                ctx.fillStyle = '#111111';
+                ctx.fillRect(0, 0, w, h);
+
+                for (let i = 0; i < 7; i++) {
+                    ctx.fillStyle = colors[i % colors.length];
+                    ctx.beginPath();
+                    const baseY = h * (0.14 * i);
+                    ctx.moveTo(0, baseY);
+                    ctx.bezierCurveTo(w * 0.35, baseY - h * 0.12, w * 0.65, baseY + h * 0.15, w, baseY);
+                    ctx.lineTo(w, h);
+                    ctx.lineTo(0, h);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    ctx.lineWidth = w * 0.012;
+                    ctx.strokeStyle = '#111111';
+                    ctx.stroke();
+                }
+                CanvasHelpers.drawHalftoneOverlay(ctx, w, h, 'rgba(0,0,0,0.12)', w * 0.025);
+            },
+
+            // 8. COSMIC VORTEX (ABSTRAK)
+            renderCosmicGalaxy(ctx, w, h) {
+                const bg = ctx.createRadialGradient(w * 0.3, h * 0.3, w * 0.1, w * 0.5, h * 0.5, h);
+                bg.addColorStop(0, '#FF2A5F');
+                bg.addColorStop(0.45, '#4A00E0');
+                bg.addColorStop(1, '#090919');
+                ctx.fillStyle = bg;
+                ctx.fillRect(0, 0, w, h);
+
+                ctx.fillStyle = '#FFFFFF';
+                for (let i = 0; i < 90; i++) {
+                    const sx = ((i * 73) % 100) / 100 * w;
+                    const sy = ((i * 139) % 100) / 100 * h;
+                    const sr = (i % 4 + 1) * (w * 0.002);
+                    ctx.beginPath();
+                    ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                const px = w * 0.52;
+                const py = h * 0.48;
+                const pr = w * 0.24;
+                const pGrad = ctx.createLinearGradient(px - pr, py - pr, px + pr, py + pr);
+                pGrad.addColorStop(0, '#00E5FF');
+                pGrad.addColorStop(1, '#FFE600');
+                ctx.fillStyle = pGrad;
+                ctx.beginPath();
+                ctx.arc(px, py, pr, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.lineWidth = w * 0.012;
+                ctx.strokeStyle = '#111111';
+                ctx.stroke();
+
+                ctx.save();
+                ctx.translate(px, py);
+                ctx.rotate(-0.35);
+                ctx.strokeStyle = '#FFE600';
+                ctx.lineWidth = w * 0.022;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, pr * 1.65, pr * 0.35, 0, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+            },
+
+            // 9. HYPER DRIFT GT (MOBIL)
+            renderNeonCar(ctx, w, h) {
+                const bg = ctx.createLinearGradient(0, 0, 0, h);
+                bg.addColorStop(0, '#070B19');
+                bg.addColorStop(0.6, '#1B1464');
+                bg.addColorStop(1, '#00E5FF');
+                ctx.fillStyle = bg;
+                ctx.fillRect(0, 0, w, h);
+
+                CanvasHelpers.drawPerspectiveGrid(ctx, w, h, 'rgba(0, 229, 255, 0.5)');
+
+                const cx = w / 2;
+                const cy = h * 0.62;
+                ctx.fillStyle = '#111111';
+                ctx.beginPath();
+                ctx.moveTo(cx - w * 0.36, cy + h * 0.05);
+                ctx.lineTo(cx - w * 0.32, cy - h * 0.03);
+                ctx.lineTo(cx - w * 0.2, cy - h * 0.09);
+                ctx.lineTo(cx + w * 0.2, cy - h * 0.09);
+                ctx.lineTo(cx + w * 0.32, cy - h * 0.03);
+                ctx.lineTo(cx + w * 0.36, cy + h * 0.05);
+                ctx.closePath();
+                ctx.fill();
+                ctx.strokeStyle = '#00E5FF';
+                ctx.lineWidth = w * 0.008;
+                ctx.stroke();
+
+                ctx.fillStyle = '#FF2A5F';
+                ctx.fillRect(cx - w * 0.31, cy - h * 0.015, w * 0.22, h * 0.018);
+                ctx.fillRect(cx + w * 0.09, cy - h * 0.015, w * 0.22, h * 0.018);
+
+                CanvasHelpers.drawComicText(ctx, 'DRIFT GT', w / 2, h * 0.24, w * 0.16, '#FFE600', '#111111', -0.05);
+            },
+
+            // 10. MIDNIGHT TURBO (MOBIL)
+            renderJdmDrift(ctx, w, h) {
+                ctx.fillStyle = '#111111';
+                ctx.fillRect(0, 0, w, h);
+
+                ctx.fillStyle = '#FFE600';
+                ctx.beginPath();
+                ctx.moveTo(w * 0.15, 0);
+                ctx.lineTo(w * 0.32, 0);
+                ctx.lineTo(w * 0.12, h);
+                ctx.lineTo(0, h);
+                ctx.fill();
+
+                ctx.fillStyle = '#FF2A5F';
+                ctx.beginPath();
+                ctx.moveTo(w * 0.36, 0);
+                ctx.lineTo(w * 0.44, 0);
+                ctx.lineTo(w * 0.24, h);
+                ctx.lineTo(w * 0.16, h);
+                ctx.fill();
+
+                CanvasHelpers.drawHalftoneOverlay(ctx, w, h, 'rgba(255,255,255,0.1)', w * 0.025);
+                CanvasHelpers.drawComicText(ctx, 'MIDNIGHT', w * 0.56, h * 0.45, w * 0.18, '#00E5FF', '#111111', -0.15);
+                CanvasHelpers.drawComicText(ctx, 'TURBO', w * 0.58, h * 0.57, w * 0.21, '#FFE600', '#111111', -0.15);
+            },
+
+            // 11. RETRO SYNTHWAVE (NEON)
+            renderSynthwaveNeon(ctx, w, h) {
+                const bg = ctx.createLinearGradient(0, 0, 0, h);
+                bg.addColorStop(0, '#140028');
+                bg.addColorStop(0.55, '#6A0080');
+                bg.addColorStop(1, '#120024');
+                ctx.fillStyle = bg;
+                ctx.fillRect(0, 0, w, h);
+
+                const sunY = h * 0.42;
+                const sunR = w * 0.32;
+                const sunGrad = ctx.createLinearGradient(0, sunY - sunR, 0, sunY + sunR);
+                sunGrad.addColorStop(0, '#FFE600');
+                sunGrad.addColorStop(0.5, '#FF5500');
+                sunGrad.addColorStop(1, '#FF007F');
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(w / 2, sunY, sunR, 0, Math.PI * 2);
+                ctx.clip();
+                ctx.fillStyle = sunGrad;
+                ctx.fillRect(0, sunY - sunR, w, sunR * 2);
+
+                ctx.fillStyle = '#3B0054';
+                for (let i = 0; i < 6; i++) {
+                    const sy = sunY + i * (sunR * 0.16);
+                    ctx.fillRect(0, sy, w, sunR * 0.045);
+                }
+                ctx.restore();
+
+                CanvasHelpers.drawPerspectiveGrid(ctx, w, h, '#FF2A5F');
+            },
+
+            // 12. ELECTRIC PULSE (NEON)
+            renderNeonRings(ctx, w, h) {
+                ctx.fillStyle = '#08080C';
+                ctx.fillRect(0, 0, w, h);
+
+                const ringColors = ['#00E5FF', '#FF2A5F', '#FFE600', '#8A2BE2'];
+                for (let i = 6; i >= 1; i--) {
+                    ctx.save();
+                    ctx.strokeStyle = ringColors[i % ringColors.length];
+                    ctx.lineWidth = w * 0.022;
+                    ctx.beginPath();
+                    ctx.arc(w / 2, h / 2, i * (w * 0.075), 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+            }
+        };
+    </script>
+</body>
+</html>
+```
